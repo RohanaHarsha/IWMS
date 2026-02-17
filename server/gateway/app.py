@@ -32,10 +32,12 @@ def auth_service(endpoint):
 
     try:
         response = http_client.request(
-            method = request.method
-            url = target_url
-            json = request.get_json(Silent = True)
+            method=request.method,
+            url=target_url,
+            json=request.get_json(silent=True),  
+            timeout=10                            
         )
+           
         return jsonify(response.json()), response.status_code
 
     except http_client.exceptions.ConnectionError:
@@ -52,7 +54,7 @@ if __name__ == '__main__':
     print(f"🔍 Debug mode: {Config.DEBUG}")
     print(f"✅ Visit: http://{Config.HOST}:{Config.PORT}/")
     print(f"🔗 Auth Service: {Config.AUTH_SERVICE_URL}")
-    
+
     app.run(
         host=Config.HOST,
         port=Config.PORT,
