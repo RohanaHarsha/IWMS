@@ -1,6 +1,6 @@
 from flask import Flask, request, jsonify
 from config import Config
-from requests import  http_client
+import requests as http_client
 
 app = Flask(__name__)
 
@@ -26,9 +26,10 @@ def health():
     )
 
 #test auth service
-@app.route('api/auth/<path:endpoint>', methods = ['GET','PUT','POST','DELETE'])
+@app.route('/api/<path:endpoint>', methods=['GET','POST','PUT','DELETE'])
 def auth_service(endpoint):
-    target_url = f"{Config.AUTH_SERVICE_URL}/{endpoint}"
+    #target_url =  "http://127.0.0.1:8001/"
+    target_url =  f"{Config.AUTH_SERVICE_URL}/{endpoint}" 
 
     try:
         response = http_client.request(
@@ -54,6 +55,7 @@ if __name__ == '__main__':
     print(f"🔍 Debug mode: {Config.DEBUG}")
     print(f"✅ Visit: http://{Config.HOST}:{Config.PORT}/")
     print(f"🔗 Auth Service: {Config.AUTH_SERVICE_URL}")
+
 
     app.run(
         host=Config.HOST,
